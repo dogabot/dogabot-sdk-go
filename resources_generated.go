@@ -13,11 +13,14 @@ var OperationIDs = []string{
 	"getMeStatistics",
 	"getMePositions",
 	"getMePositionlegs",
+	"getMeAvailablecash",
 	"getMeOrders",
 	"getMeSignals",
 	"getMeEmitters",
 	"postMeEmittersSummary",
 	"postAutomationsSummary",
+	"postAutomationsStatuscounts",
+	"postAutomationsSummaryByids",
 	"getFollowers",
 	"postFollowers",
 	"getFollowersById",
@@ -58,6 +61,7 @@ var OperationIDs = []string{
 	"getBacktestQuota",
 	"getBacktests",
 	"getBacktestsSummary",
+	"getBacktestCommunityexamples",
 	"getBacktestByJob_id",
 	"getBacktestSignalsByJob_id",
 	"getBacktestBulkSeed",
@@ -89,7 +93,9 @@ var OperationIDs = []string{
 	"getExchangeTrades",
 	"getExchangeIncome",
 	"getExchangeOpenablenotional",
+	"getExchangeLeveragecapabilities",
 	"postExchangeLeverage",
+	"postExchangeMarginmode",
 	"postExchangeCancelorder",
 	"postExchangeCancelorders",
 	"getCredentials",
@@ -121,6 +127,9 @@ var OperationIDs = []string{
 	"postBacktestBulkBatchesRerunByBatch_id",
 	"postBacktestBulkBatchesCancelByBatch_id",
 	"postBacktestCancelByJob_id",
+	"postBacktestCommunityexampleByJob_id",
+	"patchBacktestCommunityexampleByJob_id",
+	"deleteBacktestCommunityexampleByJob_id",
 	"postTerminalPlaceorder",
 	"postTerminalCancelorder",
 	"getAiChatQuota",
@@ -164,6 +173,16 @@ func (c *Client) GetMePositions(ctx context.Context, opts ...RequestOption) (any
 // GetMePositionlegs calls getMePositionlegs.
 func (c *Client) GetMePositionlegs(ctx context.Context, opts ...RequestOption) (any, error) {
 	path := "/api/v1/me/position-legs"
+	ro := &requestOptions{}
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "GET", path, ro)
+}
+
+// GetMeAvailablecash calls getMeAvailablecash.
+func (c *Client) GetMeAvailablecash(ctx context.Context, opts ...RequestOption) (any, error) {
+	path := "/api/v1/me/available-cash"
 	ro := &requestOptions{}
 	for _, o := range opts {
 		o(ro)
@@ -215,6 +234,28 @@ func (c *Client) PostMeEmittersSummary(ctx context.Context, body any, opts ...Re
 // PostAutomationsSummary calls postAutomationsSummary.
 func (c *Client) PostAutomationsSummary(ctx context.Context, body any, opts ...RequestOption) (any, error) {
 	path := "/api/v1/automations/summary"
+	ro := &requestOptions{}
+	ro.body = body
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "POST", path, ro)
+}
+
+// PostAutomationsStatuscounts calls postAutomationsStatuscounts.
+func (c *Client) PostAutomationsStatuscounts(ctx context.Context, body any, opts ...RequestOption) (any, error) {
+	path := "/api/v1/automations/status-counts"
+	ro := &requestOptions{}
+	ro.body = body
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "POST", path, ro)
+}
+
+// PostAutomationsSummaryByids calls postAutomationsSummaryByids.
+func (c *Client) PostAutomationsSummaryByids(ctx context.Context, body any, opts ...RequestOption) (any, error) {
+	path := "/api/v1/automations/summary/by-ids"
 	ro := &requestOptions{}
 	ro.body = body
 	for _, o := range opts {
@@ -651,6 +692,16 @@ func (c *Client) GetBacktestsSummary(ctx context.Context, opts ...RequestOption)
 	return c.do(ctx, "GET", path, ro)
 }
 
+// GetBacktestCommunityexamples calls getBacktestCommunityexamples.
+func (c *Client) GetBacktestCommunityexamples(ctx context.Context, opts ...RequestOption) (any, error) {
+	path := "/api/v1/backtest/community-examples"
+	ro := &requestOptions{}
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "GET", path, ro)
+}
+
 // GetBacktestByJob_id calls getBacktestByJob_id.
 func (c *Client) GetBacktestByJob_id(ctx context.Context, jobID any, opts ...RequestOption) (any, error) {
 	path := fmt.Sprintf("/api/v1/backtest/%v", jobID)
@@ -964,9 +1015,31 @@ func (c *Client) GetExchangeOpenablenotional(ctx context.Context, opts ...Reques
 	return c.do(ctx, "GET", path, ro)
 }
 
+// GetExchangeLeveragecapabilities calls getExchangeLeveragecapabilities.
+func (c *Client) GetExchangeLeveragecapabilities(ctx context.Context, opts ...RequestOption) (any, error) {
+	path := "/api/v1/exchange/leverage-capabilities"
+	ro := &requestOptions{}
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "GET", path, ro)
+}
+
 // PostExchangeLeverage calls postExchangeLeverage.
 func (c *Client) PostExchangeLeverage(ctx context.Context, body any, opts ...RequestOption) (any, error) {
 	path := "/api/v1/exchange/leverage"
+	ro := &requestOptions{}
+	ro.write = true
+	ro.body = body
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "POST", path, ro)
+}
+
+// PostExchangeMarginmode calls postExchangeMarginmode.
+func (c *Client) PostExchangeMarginmode(ctx context.Context, body any, opts ...RequestOption) (any, error) {
+	path := "/api/v1/exchange/margin-mode"
 	ro := &requestOptions{}
 	ro.write = true
 	ro.body = body
@@ -1328,6 +1401,41 @@ func (c *Client) PostBacktestCancelByJob_id(ctx context.Context, jobID any, opts
 		o(ro)
 	}
 	return c.do(ctx, "POST", path, ro)
+}
+
+// PostBacktestCommunityexampleByJob_id calls postBacktestCommunityexampleByJob_id.
+func (c *Client) PostBacktestCommunityexampleByJob_id(ctx context.Context, jobID any, body any, opts ...RequestOption) (any, error) {
+	path := fmt.Sprintf("/api/v1/backtest/%v/community-example", jobID)
+	ro := &requestOptions{}
+	ro.write = true
+	ro.body = body
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "POST", path, ro)
+}
+
+// PatchBacktestCommunityexampleByJob_id calls patchBacktestCommunityexampleByJob_id.
+func (c *Client) PatchBacktestCommunityexampleByJob_id(ctx context.Context, jobID any, body any, opts ...RequestOption) (any, error) {
+	path := fmt.Sprintf("/api/v1/backtest/%v/community-example", jobID)
+	ro := &requestOptions{}
+	ro.write = true
+	ro.body = body
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "PATCH", path, ro)
+}
+
+// DeleteBacktestCommunityexampleByJob_id calls deleteBacktestCommunityexampleByJob_id.
+func (c *Client) DeleteBacktestCommunityexampleByJob_id(ctx context.Context, jobID any, opts ...RequestOption) (any, error) {
+	path := fmt.Sprintf("/api/v1/backtest/%v/community-example", jobID)
+	ro := &requestOptions{}
+	ro.write = true
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "DELETE", path, ro)
 }
 
 // PostTerminalPlaceorder calls postTerminalPlaceorder.
