@@ -92,6 +92,7 @@ var OperationIDs = []string{
 	"getExchangeOrders",
 	"getExchangeTrades",
 	"getExchangeIncome",
+	"getExchangePnlhistory",
 	"getExchangeOpenablenotional",
 	"getExchangeLeveragecapabilities",
 	"postExchangeLeverage",
@@ -998,6 +999,16 @@ func (c *Client) GetExchangeTrades(ctx context.Context, opts ...RequestOption) (
 // GetExchangeIncome calls getExchangeIncome.
 func (c *Client) GetExchangeIncome(ctx context.Context, opts ...RequestOption) (any, error) {
 	path := "/api/v1/exchange/income"
+	ro := &requestOptions{}
+	for _, o := range opts {
+		o(ro)
+	}
+	return c.do(ctx, "GET", path, ro)
+}
+
+// GetExchangePnlhistory calls getExchangePnlhistory.
+func (c *Client) GetExchangePnlhistory(ctx context.Context, opts ...RequestOption) (any, error) {
+	path := "/api/v1/exchange/pnl-history"
 	ro := &requestOptions{}
 	for _, o := range opts {
 		o(ro)
